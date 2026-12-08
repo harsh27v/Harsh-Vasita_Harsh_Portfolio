@@ -1,0 +1,129 @@
+@use "../abstracts/variables" as *;
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 85px;
+  padding: 0 6%;
+}
+
+.logo {
+  display: block;
+  height: 60px;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.menu-toggle {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: $white;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle.is-open span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+.main-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+  height: 100vh;
+  background: $black;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.main-navigation.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.main-navigation a {
+  color: $white;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: $font-body;
+  transition: color 0.3s ease;
+}
+
+.main-navigation a:hover {
+  color: $lime;
+}
+
+// Tablet
+@media screen and (min-width: 768px) {
+  .site-header {
+    height: 95px;
+  }
+
+  .logo {
+    height: 65px;
+  }
+}
+
+// Desktop
+@media screen and (min-width: 1200px) {
+  .site-header {
+    height: 100px;
+  }
+
+  .logo {
+    height: 65px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-navigation {
+    position: static;
+    flex-direction: row;
+    gap: 42px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .main-navigation a {
+    font-size: 13px;
+  }
+}

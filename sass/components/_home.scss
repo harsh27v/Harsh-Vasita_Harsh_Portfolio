@@ -1,0 +1,307 @@
+@use "../abstracts/variables" as *;
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: $black;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 5%;
+    text-align: center;
+    transform: translateY(-5%);
+}
+
+.hero-title {
+    display: inline-block;
+    color: $heading-color;
+    font-family: $font-body;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.hero-role {
+    margin-top: 12px;
+    color: $lime;
+    font-family: $font-heading;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-intro {
+    max-width: 420px;
+    margin: 20px auto 0;
+}
+
+.hero-intro p {
+    color: $text-color;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.scroll-explore {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: $text-color;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+}
+
+.scroll-arrow {
+    color: $lime;
+    font-size: 18px;
+    animation: scrollDown 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.welcome-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 110px 0;
+    overflow: hidden;
+    background: $black;
+}
+
+.welcome-grid {
+    align-items: center;
+    row-gap: 45px;
+    width: 100%;
+}
+
+.welcome-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: $lime;
+    font-family: $font-heading;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.welcome-title {
+    color: $white;
+    font-family: $font-heading;
+    font-size: 37px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.welcome-title span {
+    display: block;
+    color: $lime;
+}
+
+.welcome-description {
+    max-width: 460px;
+    margin-top: 25px;
+    color: $text-color;
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.welcome-description-secondary {
+    margin-top: 15px;
+}
+
+.welcome-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid $lime;
+    color: $lime;
+    font-family: $font-heading;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.welcome-link span {
+    font-size: 17px;
+}
+
+.welcome-link:hover {
+    gap: 28px;
+    color: $white;
+}
+
+// Plyr Video
+:root {
+    --plyr-color-main: $lime;
+    --plyr-control-icon-size: 18px;
+    --plyr-control-radius: 5px;
+    --plyr-font-family: $font-body;
+}
+
+.video-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.video-wrapper .plyr {
+    width: 100%;
+}
+
+.video-wrapper .plyr__video-wrapper {
+    background-color: #090A0C;
+}
+
+.video-caption {
+    margin-top: 15px;
+    color: #A6A9AD;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .hero-title {
+        font-size: 65px;
+    }
+
+    .hero-role {
+        margin-top: 14px;
+        font-size: 17px;
+    }
+
+    .hero-intro {
+        margin-top: 24px;
+    }
+
+    .hero-intro p {
+        font-size: 14px;
+    }
+
+    .scroll-explore {
+        bottom: 30px;
+        font-size: 10px;
+    }
+
+    .welcome-section {
+        padding: 130px 0;
+    }
+
+    .welcome-grid {
+        row-gap: 0;
+    }
+
+    .welcome-copy {
+        padding-right: 10px;
+    }
+
+    .welcome-title {
+        font-size: 42px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .video-container {
+        align-self: center;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .hero-title {
+        font-size: 110px;
+        letter-spacing: 3px;
+    }
+
+    .hero-role {
+        font-size: 22px;
+    }
+
+    .hero-intro {
+        max-width: 480px;
+    }
+
+    .scroll-explore {
+        bottom: 35px;
+    }
+
+    .welcome-section {
+        min-height: 100vh;
+        padding: 150px 0;
+    }
+
+    .welcome-copy {
+        padding-right: 25px;
+    }
+
+    .welcome-label {
+        margin-bottom: 30px;
+        font-size: 11px;
+    }
+
+    .welcome-title {
+        font-size: 57px;
+        letter-spacing: -2px;
+    }
+
+    .welcome-description {
+        margin-top: 28px;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .welcome-description-secondary {
+        margin-top: 15px;
+    }
+
+    .welcome-link {
+        margin-top: 35px;
+        font-size: 11px;
+    }
+
+    .video-caption {
+        margin-top: 20px;
+        font-size: 10px;
+    }
+}

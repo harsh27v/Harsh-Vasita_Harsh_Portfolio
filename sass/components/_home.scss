@@ -246,6 +246,61 @@
     height: 320px;
 }
 
+.contact-section {
+    position: relative;
+    z-index: 2;
+    background: #090A0C;
+    color: $white;
+    padding: 70px 8%;
+}
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.contact-heading h2 {
+    font: 800 40px $font-heading;
+}
+
+.contact-heading p {
+    max-width: 600px;
+    margin: 12px auto 0;
+    color: #A6A9AD;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-content {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-detail span {
+    color: $lime;
+    font-weight: bold;
+}
+
+.contact-detail h3 {
+    color: $lime;
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.contact-detail p {
+    color: #A6A9AD;
+    font-size: 13px;
+}
+
 @media screen and (min-width: 768px) {
     .hero-title {
         font-size: 65px;
@@ -390,5 +445,15 @@
     }
     .work-title {
         font-size: 36px;
+    }
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .contact-heading h2 {
+        font-size: 32px;
+    }
+    .contact-section {
+        padding: 65px 7%;
     }
 }

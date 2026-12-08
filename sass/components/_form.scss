@@ -1,1 +1,57 @@
 @use "../abstracts/variables" as *;
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form h3 {
+    font-size: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #777777;
+    padding: 12px 5px;
+    color: $white;
+    font-family: $font-body;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #A6A9AD;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: $lime;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    background: $lime;
+    color: $black;
+    border: none;
+    padding: 13px;
+    font-family: $font-heading;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: $white;
+}
+
+.form-message {
+    color: $lime;
+    font-size: 12px;
+}

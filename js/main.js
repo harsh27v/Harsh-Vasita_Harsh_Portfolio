@@ -1,58 +1,93 @@
-console.log("JavaScript File is linked");
-// Variables
-const hamburgerMenu = document.querySelector(".menu-toggle");
-const mobileNav = document.querySelector(".mobile-nav");
-const navLinks = document.querySelectorAll(".mobile-nav a");
+(() => {
+    // Variables
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-navigation");
+    const navigationLinks = document.querySelectorAll(".main-navigation a");
+    const heroTitle = document.querySelector(".hero-title");
 
-// Functions
-function toggleMenu() {
-    mobileNav.classList.toggle("is-open");
-    hamburgerMenu.classList.toggle("is-open");
-    if (mobileNav.classList.contains("is-open")) {
-        hamburgerMenu.setAttribute("aria-expanded", "true");
-        hamburgerMenu.setAttribute("aria-label", "Close menu");
-    } else {
-        hamburgerMenu.setAttribute("aria-expanded", "false");
-        hamburgerMenu.setAttribute("aria-label", "Open menu");
+    // Functions
+    function toggleMenu() {
+        navigation.classList.toggle("is-open");
+        menuButton.classList.toggle("is-open");
+        if (navigation.classList.contains("is-open")) {
+            menuButton.setAttribute("aria-expanded", "true");
+            menuButton.setAttribute("aria-label", "Close navigation");
+        } else {
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+        }
     }
-}
 
-const player1 = new Plyr("#player1", {
-    controls: [
-        "play-large",
-        "restart",
-        "rewind",
-        "play",
-        "fast-forward",
-        "progress",
-        "current-time",
-        "duration",
-        "mute",
-        "volume",
-        "settings",
-        "pip",
-        "fullscreen"
-    ],
+    function closeMenu() {
+        navigation.classList.remove("is-open");
+        menuButton.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+    }
 
-    settings: [
-        "captions",
-        "quality",
-        "speed",
-        "loop"
-    ]
-});
+    // GSAP Animations
+    // fix the hero title's starting color, size and position
+    gsap.set(heroTitle, {
+        color: "#2e2e2e",
+        scale: 1.13,
+        y: 15,
+        transformOrigin: "50% 50%"
+    });
 
-function closeMenu() {
-    mobileNav.classList.remove("is-open");
-    hamburgerMenu.classList.remove("is-open");
-    hamburgerMenu.setAttribute("aria-expanded", "false");
-    hamburgerMenu.setAttribute("aria-label", "Open menu");
-}
+    // hide the rest content and move it little down
+    gsap.set(".hero-role, .hero-intro, .contact-button, .scroll-explore", {
+        autoAlpha: 0,
+        y: 30
+    });
 
-function closeNavLink(navLink) {
-    navLink.addEventListener("click", closeMenu);
-}
+    const tl = gsap.timeline();
 
-// Event Listeners
-hamburgerMenu.addEventListener("click", toggleMenu);
-navLinks.forEach(closeNavLink);
+    // change the color to white
+    tl.to(heroTitle, {
+        duration: 0.9,
+        color: "#F4EEE8",
+        ease: "power1.inOut"
+    });
+
+    // returns the content to it's fixed size, position
+    tl.to(heroTitle, {
+        duration: 0.9,
+        scale: 1,
+        y: 0,
+        ease: "power2.out"
+    });
+
+    tl.to(".hero-role", {
+        duration: 0.7,
+        autoAlpha: 1,
+        y: 0,
+        ease: "power2.out"
+    });
+
+    tl.to(".hero-intro", {
+        duration: 0.7,
+        autoAlpha: 1,
+        y: 0,
+        ease: "power2.out"
+    }, "-=0.3");
+
+    tl.to(".contact-button", {
+        duration: 0.7,
+        autoAlpha: 1,
+        y: 0,
+        ease: "power2.out"
+    }, "-=0.3");
+
+    tl.to(".scroll-explore", {
+        duration: 0.7,
+        autoAlpha: 1,
+        y: 0,
+        ease: "power2.out"
+    }, "-=0.3");
+
+    // Event Listeners
+    menuButton.addEventListener("click", toggleMenu);
+    for (let i = 0; i < navigationLinks.length; i++) {
+        navigationLinks[i].addEventListener("click", closeMenu);
+    }
+})();

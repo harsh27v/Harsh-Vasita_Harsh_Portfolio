@@ -1,1 +1,9 @@
 @use "../abstracts/variables" as *;
+.site-footer {
+    background: $black;
+    color: $white;
+    text-align: center;
+    padding: 22px;
+    font: 700 11px "Montserrat", sans-serif;
+    letter-spacing: 2px;
+}

@@ -53,6 +53,21 @@
     outline-offset: 5px;
 }
 
+.project-button {
+    margin-top: 25px;
+    padding: 12px 22px;
+    border: 1px solid $lime;
+    color: $lime;
+    font: 700 11px $font-heading;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project-button:hover {
+    background: $lime;
+    color: $black;
+}
+
 @media screen and (min-width: 768px) {
     .contact-button {
         min-width: 180px;

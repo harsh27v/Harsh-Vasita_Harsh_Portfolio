@@ -53,3 +53,12 @@
     outline: 2px solid $white;
     outline-offset: 5px;
 }
+
+@media screen and (min-width: 768px) {
+    .contact-button {
+        min-width: 180px;
+        height: 56px;
+        margin-top: 30px;
+        font-size: 12px;
+    }
+}

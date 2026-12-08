@@ -15,7 +15,6 @@ It's my personal portfolio website in order to show off my skills, projects and 
 - Video demo reel (integration with Plyr).
 - Smooth scroll effects and interactive effects.
 - Improved maintainable style organisation using Sass.
-- Social links to GitHub and LinkedIn, and resume links.
 
 ## 🛠️ Technologies Used
 
@@ -26,8 +25,6 @@ It's my personal portfolio website in order to show off my skills, projects and 
 - **JavaScript**
 - **GSAP**
 - **Plyr**
-- **PHP**
-- **MySQL**
 - **Git & GitHub**
 
 ## 💻 Installation
@@ -37,8 +34,8 @@ The file does not require any installation, just download and extract the zip fi
 ## 🧭 Usage
 
 - Have a look at my homepage to get to know my work.
-- View the featured projects and selected work.
-- Read each of the case studies and you should learn about each project.
+- View the featured projects.
+- Read one of the case studies and you should learn about dr.nut project.
 - View some of my creative work in my demo reel.
 - Click on About Me to find out more about me.
 - Contact me in the Contact section.

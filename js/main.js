@@ -196,6 +196,37 @@
             }
         );
     }
+    function animateContact() {
+        gsap.fromTo(
+            ".contact-heading, .contact-content",
+            {
+                y: 70,
+                opacity: 0
+            },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".contact-section",
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
+    }
+    function submitContactForm(event) {
+        event.preventDefault();
+        formMessage.textContent = "Thank you for your message!";
+        contactForm.reset();
+    }
+    animateHero();
+    initializePlayer();
+    initializeWelcomeAnimation();
+    initializeWorkAnimation();
+    animateContact();
     
     // Event Listeners
     menuButton.addEventListener("click", toggleMenu);

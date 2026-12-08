@@ -41,7 +41,7 @@
   display: block;
   width: 25px;
   height: 2px;
-  background: #FFFFFF;
+  background: $white;
   transition: transform 0.3s ease;
 }
 
@@ -64,7 +64,7 @@
   gap: 30px;
   width: 100%;
   height: 100vh;
-  background: #000000;
+  background: $black;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -76,15 +76,15 @@
 }
 
 .main-navigation a {
-  color: #FFFFFF;
+  color: $white;
   font-size: 18px;
   font-weight: 500;
-  font-family: "Manrope", sans-serif;
+  font-family: $font-body;
   transition: color 0.3s ease;
 }
 
 .main-navigation a:hover {
-  color: #D4FF24;
+  color: $lime;
 }
 
 // Tablet
@@ -106,5 +106,24 @@
 
   .logo {
     height: 65px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-navigation {
+    position: static;
+    flex-direction: row;
+    gap: 42px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .main-navigation a {
+    font-size: 13px;
   }
 }

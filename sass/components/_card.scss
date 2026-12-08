@@ -1,1 +1,32 @@
 @use "../abstracts/variables" as *;
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.project-image:hover .project-overlay,
+.project-image:focus-within .project-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.project-overlay h3 {
+    color: $white;
+    font: 700 22px $font-heading;
+}
+
+.project-overlay p {
+    margin-top: 12px;
+    color: $text-color;
+    font-size: 13px;
+}

@@ -1,0 +1,63 @@
+@use "../abstracts/variables" as *;
+
+.contact-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 165px;
+    height: 52px;
+    margin-top: 26px;
+    padding: 0 25px;
+    overflow: hidden;
+    border: 1px solid $lime;
+    border-radius: 2px;
+    background: transparent;
+    color: $lime;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.contact-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: $lime;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.contact-button span {
+    position: relative;
+}
+
+.contact-button:hover {
+    color: $black;
+    transform: translateY(-3px);
+}
+
+.contact-button:hover::before {
+    transform: scaleX(1);
+}
+
+.contact-button:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 5px;
+}
+
+@media screen and (min-width: 768px) {
+    .contact-button {
+        min-width: 180px;
+        height: 56px;
+        margin-top: 30px;
+        font-size: 12px;
+    }
+}

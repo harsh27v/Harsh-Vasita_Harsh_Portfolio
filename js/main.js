@@ -164,7 +164,6 @@
         );
         welcomeObserver.observe(welcomeSection);
     }
-    animateHero();
     initializePlayer();
     initializeWelcomeReveal();
     
